@@ -90,6 +90,12 @@ This source tree declares `dcc-mcp-core>=0.20.55,<1.0.0` in
 [`pyproject.toml`](pyproject.toml); the lifecycle preflight still checks the
 older `0.19.45` floor and is not a substitute for the package requirement.
 
+Keep a separate backup of an existing Startup hook and receipt before an
+install or upgrade: an early staging failure can remove prior files before
+backup, so rollback is not guaranteed. The lifecycle verifier accepts a ping
+JSON object unless its `success` field is explicitly false; it does not check
+`ready`. Inspect the typed ping result when confirming a live installation.
+
 Each adapter instance uses an OS-assigned port and registers it for CLI discovery. Connect
 through the stable gateway at `http://127.0.0.1:9765/mcp`; set `DCC_MCP_MOBU_PORT` only
 when a fixed direct endpoint is required.
