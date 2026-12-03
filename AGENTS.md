@@ -26,23 +26,23 @@ Python package environment.
 ## Agent control path
 
 AI agents drive MotionBuilder through the shared gateway using the `dcc-mcp`
-skill and `dcc-mcp-cli` REST commands:
+skill and `dccmcp` REST commands:
 
 ```bash
-dcc-mcp-cli list                                     # live sessions
-dcc-mcp-cli dcc-types                                # release-catalog support
-dcc-mcp-cli search --query "<task>" --dcc-type mobu
-dcc-mcp-cli describe <tool-slug>
-dcc-mcp-cli call <tool-slug> --json '{"key":"value"}'
+dccmcp list                                     # live sessions
+dccmcp dcc-types                                # release-catalog support
+dccmcp search --query "<task>" --dcc-type mobu
+dccmcp describe <tool-slug>
+dccmcp call <tool-slug> --json '{"key":"value"}'
 ```
 
 If a tool belongs to an inactive progressive skill, load it first:
-`dcc-mcp-cli load-skill <skill-name> --dcc-type mobu`.
+`dccmcp load-skill <skill-name> --dcc-type mobu`.
 
-If `dcc-mcp-cli` is missing, obtain user consent before running the official
+If `dccmcp` is missing, obtain user consent before running the official
 install commands in the README Agent workflow. Keep an official build current
-with `dcc-mcp-cli update check` / `dcc-mcp-cli update apply` — `update apply`
-stages the CLI for the next launch and does not update a running
+with `dccmcp update check` / `dccmcp update` — `update`
+stages the CLI for a subsequent operational invocation and does not update a running
 `dcc-mcp-server`.
 
 Each adapter instance takes an OS-assigned port and registers it for CLI

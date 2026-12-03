@@ -25,44 +25,50 @@ Re-run the generator after changing the catalog.
 
 ## Agent workflow
 
-AI agents should use the shared gateway through `dcc-mcp-cli`; IDE users may
+AI agents should use the shared gateway through `dccmcp`; IDE users may
 continue to use the MCP endpoint. Prefer typed skills and tools over raw scripts.
 
 ### Install or update the CLI
 
-`dcc-mcp-cli` is the preferred control path for every shell-capable agent. If
+`dccmcp` is the preferred control path for every shell-capable agent. If
 it is missing, ask the user before installing the latest official release:
 
 ```bash
 # Linux/macOS
-curl -fsSL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.sh | sh
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
 
 # Windows PowerShell
-powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile ./install-cli.ps1
+Get-Content -Raw ./install-cli.ps1
+& ./install-cli.ps1
 ```
 
 Keep an official build current through the release manifest:
 
 ```bash
-dcc-mcp-cli update check
-dcc-mcp-cli update apply
+dccmcp update check
+dccmcp update
 ```
 
-`update apply` downloads and stages the latest CLI for the next launch. It
+`update` checks, downloads and stages the latest CLI for a subsequent
+operational invocation. It
 does not update a running `dcc-mcp-server`; update that server in its own
-environment.
+environment. The current CLI also provides `dcc-mcp-cli` as a compatibility
+command; older installations can use the official installer to obtain `dccmcp`.
 
 ```bash
-dcc-mcp-cli dcc-types
-dcc-mcp-cli list
-dcc-mcp-cli search --query "<task>" --dcc-type mobu
-dcc-mcp-cli describe <tool-slug>
-dcc-mcp-cli call <tool-slug> --json '{"key":"value"}'
+dccmcp dcc-types
+dccmcp list
+dccmcp search --query "<task>" --dcc-type mobu
+dccmcp describe <tool-slug>
+dccmcp call <tool-slug> --json '{"key":"value"}'
 ```
 
 `dcc-types` reports release-catalog support; `list` reports live sessions. If a
-tool belongs to an inactive progressive skill, call `dcc-mcp-cli load-skill <skill-name> --dcc-type mobu` before retrying. For post-task improvement,
-attach a stable session id with `--meta-json`, query `dcc-mcp-cli stats --range 24h --session-id <task-id>`, then pass the bounded evidence to the
+tool belongs to an inactive progressive skill, call `dccmcp load-skill <skill-name> --dcc-type mobu` before retrying. For post-task improvement,
+attach a stable session id with `--meta-json`, query `dccmcp stats --range 24h --session-id <task-id>`, then pass the bounded evidence to the
 `review_skill_improvement` prompt from `dcc-mcp-skills-creator`.
 
 
@@ -78,6 +84,11 @@ Follow the [agent-first installation and lifecycle guide](install.md). It uses
 MotionBuilder's exact `mobupy`, stages a receipted Startup hook, verifies a
 typed host ping, and provides standard install/status/verify/uninstall/upgrade
 commands. A system-pip install is not a MotionBuilder installation.
+
+The published 0.4.2 wheel declares `dcc-mcp-core>=0.19.45,<1.0.0`.
+This source tree declares `dcc-mcp-core>=0.20.55,<1.0.0` in
+[`pyproject.toml`](pyproject.toml); the lifecycle preflight still checks the
+older `0.19.45` floor and is not a substitute for the package requirement.
 
 Each adapter instance uses an OS-assigned port and registers it for CLI discovery. Connect
 through the stable gateway at `http://127.0.0.1:9765/mcp`; set `DCC_MCP_MOBU_PORT` only
@@ -120,7 +131,9 @@ when a fixed direct endpoint is required.
 The API, mocap, plug-in, and production-tracking tools are read-only.
 The production-tracking connection check reports `unavailable` when the
 optional `dcc-mcp-fpt` adapter is not registered. Interchange mutations return
-verified state readback. `save_scene` requires an explicit absolute `.fbx` path.
+state readback; open checks the current filename and export checks that the
+output file exists, not the file contents. `save_scene` requires an explicit
+absolute `.fbx` path.
 
 ## Development
 

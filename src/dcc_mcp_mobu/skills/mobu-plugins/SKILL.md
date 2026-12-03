@@ -5,7 +5,7 @@ description: >-
   and search paths through read-only SDK queries. Not for library loading,
   library freeing, object creation, or raw Python execution.
 license: MIT
-compatibility: "MotionBuilder Python API; dcc-mcp-core 0.19+"
+compatibility: "MotionBuilder Python API; dcc-mcp-core >=0.20.55,<1.0.0 (adapter package requirement)"
 allowed-tools: Python
 metadata:
   dcc-mcp:

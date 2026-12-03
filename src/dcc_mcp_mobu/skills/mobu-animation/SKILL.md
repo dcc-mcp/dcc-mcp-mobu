@@ -5,7 +5,7 @@ description: >-
   read-only typed queries. Not for raw Python execution or complex animation
   authoring.
 license: MIT
-compatibility: "MotionBuilder Python API; dcc-mcp-core 0.19+"
+compatibility: "MotionBuilder Python API; dcc-mcp-core >=0.20.55,<1.0.0 (adapter package requirement)"
 allowed-tools: Python
 metadata:
   dcc-mcp:
@@ -25,7 +25,8 @@ tracks with their clips and sub-tracks. Time values include seconds, frames,
 and the host's formatted value when MotionBuilder exposes them.
 
 Character setup, Control Rig creation or connection, plotting, key editing,
-retiming, and other complex animation writes remain later capabilities. The
-future `mobu-mocap` skill covers format-specific capture workflows. External
-plugin loading belongs to `mobu-plugins`, and Autodesk Flow Production
-Tracking integration belongs to `dcc-mcp-fpt`.
+retiming, and other complex animation writes remain later capabilities.
+The `mobu-mocap` skill inspects capture state; format-specific capture workflows
+remain outside its read-only scope. External plugin loading is outside the
+read-only `mobu-plugins` skill; Autodesk Flow Production Tracking integration
+belongs to `dcc-mcp-fpt`.

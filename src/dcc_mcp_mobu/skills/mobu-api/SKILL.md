@@ -5,7 +5,7 @@ description: >-
   FBCharacter state through read-only typed queries. Not for raw Python or
   scene mutation.
 license: MIT
-compatibility: "MotionBuilder Python API; dcc-mcp-core 0.19+"
+compatibility: "MotionBuilder Python API; dcc-mcp-core >=0.20.55,<1.0.0 (adapter package requirement)"
 allowed-tools: Python
 metadata:
   dcc-mcp:
