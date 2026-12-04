@@ -34,7 +34,7 @@ and a compatible Core before writing a Startup hook.
 
 | Adapter | dcc-mcp-core | MotionBuilder | Embedded Python | Platforms |
 | --- | --- | --- | --- | --- |
-| 0.5.0 | >=0.19.45,<1.0.0 | 2023+ | 3.9+ | Windows, Linux | <!-- x-release-please-version -->
+| 0.5.0 | >=0.22.2,<1.0.0 | 2023+ | 3.9+ | Windows, Linux | <!-- x-release-please-version -->
 
 Official default installation layouts are:
 
@@ -63,15 +63,16 @@ folders and Linux studio profiles without guessing. MotionBuilder's factory
 
 ## Agent quick path
 
-Inspect the universal Core plan first:
+Inspect and execute the universal Core plan first with the standard CLI:
 
 ```text
-dcc-mcp-cli install --dcc-type mobu
-dcc-mcp-cli install --dcc-type mobu --execute --json
+dccmcp install --dcc-type mobu
+dccmcp install --dcc-type mobu --execute --json
+dccmcp wait-ready --dcc-type mobu --timeout-secs 60
 ```
 
-Core catalog execution remains tracked by `dcc-mcp-core#2252/#2320`. The
-adapter-owned lifecycle is available now:
+The adapter-owned lifecycle remains available for exact host and interpreter
+selections:
 
 ```text
 dcc-mcp-mobu install --dcc-path <absolute-host> --python <absolute-mobupy> --json --dry-run
