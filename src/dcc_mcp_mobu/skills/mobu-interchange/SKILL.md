@@ -5,7 +5,7 @@ description: >-
   MotionBuilder file and scene through typed operations. All file paths must be
   absolute. Not for raw Python execution or advanced motion-capture options.
 license: MIT
-compatibility: "MotionBuilder Python API; dcc-mcp-core >=0.20.55,<1.0.0 (adapter package requirement)"
+compatibility: "MotionBuilder Python API; dcc-mcp-core >=0.22.2,<1.0.0 (adapter package requirement)"
 allowed-tools: Python
 metadata:
   dcc-mcp:
