@@ -102,7 +102,7 @@ def test_startup_script_captures_bootstrap_errors_without_stopping_later_scripts
             "mobu",
             {
                 "adapter_version": __version__,
-                "min_core_version": "0.19.45",
+                "min_core_version": "0.22.2",
             },
         )
     ]

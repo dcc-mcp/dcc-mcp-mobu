@@ -4,7 +4,7 @@ description: >-
   Host diagnostics for proving that the MotionBuilder API and embedded Python
   runtime are callable on the UI thread. Not for scene mutation or raw Python.
 license: MIT
-compatibility: "MotionBuilder 2023+; Python 3.9+; dcc-mcp-core >=0.20.55,<1.0.0 (adapter package requirement)"
+compatibility: "MotionBuilder 2023+; Python 3.9+; dcc-mcp-core >=0.22.2,<1.0.0 (adapter package requirement)"
 allowed-tools: Python
 metadata:
   dcc-mcp:

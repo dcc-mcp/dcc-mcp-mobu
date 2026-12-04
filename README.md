@@ -78,6 +78,15 @@ It exposes typed system, scene, animation, interchange, motion-capture, plug-in,
 and production-tracking diagnostics while running MotionBuilder API calls on the
 application's UI thread.
 
+## Python compatibility
+
+MotionBuilder 2023 embeds Python 3.9, and newer releases use a newer embedded
+interpreter; the adapter requires Python 3.9 or newer in that exact `mobupy`.
+The DCC-MCP organization keeps Python 3.7 compatibility for shared Core and
+CLI packages until the announced deadline. This host adapter does not change
+that shared compatibility baseline; it simply cannot run inside MotionBuilder
+releases whose embedded Python predates 3.9.
+
 ## Install
 
 Follow the [agent-first installation and lifecycle guide](install.md). It uses
@@ -86,9 +95,9 @@ typed host ping, and provides standard install/status/verify/uninstall/upgrade
 commands. A system-pip install is not a MotionBuilder installation.
 
 The published 0.4.2 wheel declares `dcc-mcp-core>=0.19.45,<1.0.0`.
-This source tree declares `dcc-mcp-core>=0.20.55,<1.0.0` in
-[`pyproject.toml`](pyproject.toml); the lifecycle preflight still checks the
-older `0.19.45` floor and is not a substitute for the package requirement.
+This source tree declares `dcc-mcp-core>=0.22.2,<1.0.0` in
+[`pyproject.toml`](pyproject.toml), and the lifecycle preflight and bundled
+skills use the same floor. The package metadata remains authoritative.
 
 Keep a separate backup of an existing Startup hook and receipt before an
 install or upgrade: an early staging failure can remove prior files before
