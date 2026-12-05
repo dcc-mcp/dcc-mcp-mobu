@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.3](https://github.com/dcc-mcp/dcc-mcp-mobu/compare/v0.4.2...v0.4.3) (2026-12-05)
+
+
+### Bug Fixes
+
+* require dcc-mcp-core 0.22.2 for the shared registry ([#28](https://github.com/dcc-mcp/dcc-mcp-mobu/issues/28)) ([18c323c](https://github.com/dcc-mcp/dcc-mcp-mobu/commit/18c323ccbfebec05f3dfd39524e8a27111283a8e))
+* require native preflight core ([1334ad2](https://github.com/dcc-mcp/dcc-mcp-mobu/commit/1334ad21cea8e8c977b25bcbb1f51b3614442b74))
+* require native preflight core ([7b1a812](https://github.com/dcc-mcp/dcc-mcp-mobu/commit/7b1a8122bdec55eaa315c7a2524f6243b6d27a81))
+
+
+### Documentation
+
+* clarify MotionBuilder adapter contracts ([7e0b823](https://github.com/dcc-mcp/dcc-mcp-mobu/commit/7e0b823724f2e4a335a3821abb6887b303f9b0e2))
+* document embedded Python DLL diagnosis ([9f237d1](https://github.com/dcc-mcp/dcc-mcp-mobu/commit/9f237d1c00e692cf2860500801fe0f8a139d60f4))
+* document embedded Python DLL diagnosis ([e272e4b](https://github.com/dcc-mcp/dcc-mcp-mobu/commit/e272e4b7dd670067a0789f15b7bfdd30b643958d))
+* qualify installer verification and rollback ([c6da8ce](https://github.com/dcc-mcp/dcc-mcp-mobu/commit/c6da8ce3a995581d3cdf661174fa951959188e8d))
+* refresh the generated DCC-MCP host matrix pointer ([#22](https://github.com/dcc-mcp/dcc-mcp-mobu/issues/22)) ([f27c663](https://github.com/dcc-mcp/dcc-mcp-mobu/commit/f27c66325cd13d72d877ef2129dac399e74dc8b3))
+
 ## [0.4.2](https://github.com/dcc-mcp/dcc-mcp-mobu/compare/v0.4.1...v0.4.2) (2026-11-24)
 
 
