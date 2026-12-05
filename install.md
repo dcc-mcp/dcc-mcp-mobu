@@ -10,7 +10,7 @@ of [DCC-MCP Adapter Install SOP v1](https://dcc-mcp.github.io/dcc-mcp-core/guide
   generation because it embeds Python 3.9.7.
 - **Python:** MotionBuilder's matching `mobupy`, Python 3.9 or newer. Do not use
   an unrelated system Python.
-- **dcc-mcp-core:** `>=0.19.45,<1.0.0`, installed in that same interpreter.
+- **dcc-mcp-core:** `>=0.22.2,<1.0.0`, installed in that same interpreter.
 - **Platforms:** Autodesk MotionBuilder is supported by this adapter on Windows
   and Linux. Autodesk does not publish MotionBuilder for macOS; macOS CI checks
   the wheel and lifecycle contract only. A studio-provided compatible wrapper

@@ -86,9 +86,9 @@ typed host ping, and provides standard install/status/verify/uninstall/upgrade
 commands. A system-pip install is not a MotionBuilder installation.
 
 The published 0.4.2 wheel declares `dcc-mcp-core>=0.19.45,<1.0.0`.
-This source tree declares `dcc-mcp-core>=0.20.55,<1.0.0` in
-[`pyproject.toml`](pyproject.toml); the lifecycle preflight still checks the
-older `0.19.45` floor and is not a substitute for the package requirement.
+This source tree declares `dcc-mcp-core>=0.22.2,<1.0.0` in
+[`pyproject.toml`](pyproject.toml), and the lifecycle preflight checks the
+same `0.22.2` floor.
 
 Keep a separate backup of an existing Startup hook and receipt before an
 install or upgrade: an early staging failure can remove prior files before
