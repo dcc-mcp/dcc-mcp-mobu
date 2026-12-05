@@ -4,7 +4,7 @@ description: >-
   Host skill - inspect and explicitly save the active MotionBuilder scene. Use
   when checking scene metadata, model names, or saving a known FBX path. Not for raw Python execution.
 license: MIT
-compatibility: "MotionBuilder Python API; dcc-mcp-core >=0.20.55,<1.0.0 (adapter package requirement)"
+compatibility: "MotionBuilder Python API; dcc-mcp-core >=0.22.2,<1.0.0 (adapter package requirement)"
 allowed-tools: Python
 metadata:
   dcc-mcp:

@@ -5,7 +5,7 @@ description: >-
   read-only typed queries. Not for raw Python execution or complex animation
   authoring.
 license: MIT
-compatibility: "MotionBuilder Python API; dcc-mcp-core >=0.20.55,<1.0.0 (adapter package requirement)"
+compatibility: "MotionBuilder Python API; dcc-mcp-core >=0.22.2,<1.0.0 (adapter package requirement)"
 allowed-tools: Python
 metadata:
   dcc-mcp:

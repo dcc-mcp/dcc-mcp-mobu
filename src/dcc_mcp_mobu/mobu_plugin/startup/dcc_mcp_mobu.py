@@ -10,7 +10,7 @@ try:
     with capture_bootstrap_errors(
         "mobu",
         adapter_version=__version__,
-        min_core_version="0.19.45",
+        min_core_version="0.22.2",
     ):
         from dcc_mcp_mobu.plugin import initialize
 
