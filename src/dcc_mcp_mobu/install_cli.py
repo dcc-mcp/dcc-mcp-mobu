@@ -442,15 +442,26 @@ def _discover_system_host() -> tuple[Optional[Path], Optional[Path], str]:
     return None, None, "system_discovery_ambiguous" if matches else "system_discovery_missing"
 
 
+def _venv_safe_python_path(value: str | Path) -> Path:
+    """Return an absolute interpreter path without following venv symlinks.
+
+    ``Path.resolve()`` follows the ``python`` symlink inside a virtual
+    environment (created by ``uv venv`` or a standard POSIX venv) to the base
+    interpreter and drops access to that venv's site-packages. Lexical
+    normalization with ``os.path.abspath`` keeps the path inside the venv.
+    """
+    return Path(os.path.normpath(os.path.abspath(os.path.expanduser(str(value)))))
+
+
 def _resolve_python(
     explicit: Optional[str],
     host_root: Optional[Path],
 ) -> tuple[Optional[Path], str]:
     if explicit:
-        return Path(explicit).expanduser().resolve(), "python_flag"
+        return _venv_safe_python_path(explicit), "python_flag"
     configured = os.environ.get("DCC_MCP_INSTALL_PYTHON")
     if configured:
-        return Path(configured).expanduser().resolve(), "environment"
+        return _venv_safe_python_path(configured), "environment"
     if host_root is not None:
         matches = [
             (host_root / relative).resolve()
