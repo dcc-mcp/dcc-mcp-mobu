@@ -1,0 +1,31 @@
+{
+  "product": "DCC Buddy",
+  "host": "mobu",
+  "source": "dcc-mcp/artwork",
+  "revision": "93d5f7b55ddb6877c1e3857d3e64252e6b17d667",
+  "version": "0.2.0-rc.1",
+  "manifest": "studio/adapters/manifest.json",
+  "manifestSha256": "29e3a18cd433cdf2c53e8a2fc39cbd134d61b2cbda1989c59490e35a804f4e74",
+  "assets": [
+    {
+      "path": "docs/assets/dcc-mcp-mobu.svg",
+      "source": "studio/adapters/mobu/lockup-light.svg",
+      "sha256": "7ae6e1742183e43fcb89fff445ba75e095a01f4bd34426f6a7ef0b2cba631611"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-mobu-dark.svg",
+      "source": "studio/adapters/mobu/lockup-dark.svg",
+      "sha256": "d7dbbcf4cc7d883a3b4ab89c9aa2eec2792edfb2a5aa60759d1759a11ff99d3a"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-mobu-icon.svg",
+      "source": "studio/adapters/mobu/icon-light.svg",
+      "sha256": "9ae1c08183426e212b51f3354a4ff564bc3ade971a11c6ff880b34e5d5ded893"
+    },
+    {
+      "path": "docs/assets/dcc-buddy-mobu-icon-dark.svg",
+      "source": "studio/adapters/mobu/icon-dark.svg",
+      "sha256": "58558ef8c8f26cc1de35ea95db3f36213963bb3dbd12c20ca21ed36466f72e1a"
+    }
+  ]
+}
