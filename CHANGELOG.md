@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.0](https://github.com/dcc-mcp/dcc-mcp-mobu/compare/v0.4.3...v0.5.0) (2026-12-12)
+
+
+### Features
+
+* refresh DCC Buddy branding for MotionBuilder ([7a8b94b](https://github.com/dcc-mcp/dcc-mcp-mobu/commit/7a8b94b9ff7e18ea5982a095b1bed8f3f4e22552))
+* refresh DCC Buddy branding for MotionBuilder ([40e025f](https://github.com/dcc-mcp/dcc-mcp-mobu/commit/40e025f880a4eaf3f015f21f4800aa402ece1a86))
+
 ## [0.4.3](https://github.com/dcc-mcp/dcc-mcp-mobu/compare/v0.4.2...v0.4.3) (2026-12-05)
 
 

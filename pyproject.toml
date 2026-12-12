@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dcc-mcp-mobu"
-version = "0.4.3"
+version = "0.5.0"
 description = "DCC Buddy for MotionBuilder — Work with MotionBuilder scenes and animation through MCP"
 readme = "README.md"
 requires-python = ">=3.9"
