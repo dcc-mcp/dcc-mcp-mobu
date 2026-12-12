@@ -1,8 +1,13 @@
 # Install dcc-mcp-mobu
 
-This runbook installs, verifies, upgrades, and removes the DCC-MCP adapter for
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-mobu-icon-dark.svg">
+  <img align="right" src="docs/assets/dcc-buddy-mobu-icon.svg" width="32" height="32" alt="">
+</picture>
+
+This runbook installs, verifies, upgrades, and removes the DCC Buddy adapter for
 Autodesk MotionBuilder. The adapter implements the host-specific vertical slice
-of [DCC-MCP Adapter Install SOP v1](https://dcc-mcp.github.io/dcc-mcp-core/guide/adapter-install-sop).
+of [DCC Buddy Adapter Install SOP v1](https://dcc-mcp.github.io/dcc-mcp-core/guide/adapter-install-sop).
 
 ## Requirements
 
