@@ -443,14 +443,19 @@ def _discover_system_host() -> tuple[Optional[Path], Optional[Path], str]:
 
 
 def _venv_safe_python_path(value: str | Path) -> Path:
-    """Return an absolute interpreter path without following venv symlinks.
+    """Return an absolute interpreter path without following the venv leaf link.
 
     ``Path.resolve()`` follows the ``python`` symlink inside a virtual
     environment (created by ``uv venv`` or a standard POSIX venv) to the base
-    interpreter and drops access to that venv's site-packages. Lexical
-    normalization with ``os.path.abspath`` keeps the path inside the venv.
+    interpreter and drops access to that venv's site-packages. Resolving only
+    the parent directory keeps that final interpreter link (so the venv is
+    preserved) while still honouring directory symlinks and ``..`` with real
+    filesystem semantics. Lexical normalization with ``os.path.abspath`` would
+    collapse ``..`` *before* following a symlinked parent and can select the
+    wrong interpreter.
     """
-    return Path(os.path.normpath(os.path.abspath(os.path.expanduser(str(value)))))
+    path = Path(os.path.expanduser(str(value)))
+    return path.parent.resolve() / path.name
 
 
 def _resolve_python(
