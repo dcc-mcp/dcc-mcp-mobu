@@ -10,6 +10,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from dcc_mcp_mobu.install_cli import _venv_safe_python_path
+
 
 def test_install_dry_run_reports_a_non_mutating_schema_v1_plan(tmp_path: Path) -> None:
     host = tmp_path / "MotionBuilder2026"
@@ -47,7 +49,7 @@ def test_install_dry_run_reports_a_non_mutating_schema_v1_plan(tmp_path: Path) -
     assert report["status"] == "planned"
     assert report["dcc_type"] == "mobu"
     assert report["plan"]["host"]["path"] == str(host.resolve())
-    assert report["plan"]["python"]["path"] == str(Path(sys.executable).resolve())
+    assert report["plan"]["python"]["path"] == str(_venv_safe_python_path(sys.executable))
     assert report["plan"]["startup_path"] == str(startup.resolve())
     assert report["steps"][0] == {"id": "preflight", "status": "ok"}
     assert report["next_steps"][0]["command"][-2:] == ["--json", "--yes"]
@@ -416,7 +418,7 @@ def test_install_commits_a_receipt_and_status_reports_the_receipted_state(tmp_pa
         "path": str(host.resolve()),
         "startup_path": str(startup.resolve()),
     }
-    assert receipt["python"]["path"] == str(Path(sys.executable).resolve())
+    assert receipt["python"]["path"] == str(_venv_safe_python_path(sys.executable))
     assert receipt["owned_files"] == [
         {
             "path": str(shim.resolve()),
