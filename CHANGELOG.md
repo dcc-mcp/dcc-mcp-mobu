@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.1](https://github.com/dcc-mcp/dcc-mcp-mobu/compare/v0.5.0...v0.5.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* align core baseline and CLI guidance ([979e7be](https://github.com/dcc-mcp/dcc-mcp-mobu/commit/979e7beab63747506b161aef2fb5fd6a329653a7))
+
+
+### Documentation
+
+* align core baseline and CLI guidance ([7de4247](https://github.com/dcc-mcp/dcc-mcp-mobu/commit/7de4247620c9ee089719807f466ba64ccabbd44d))
+
 ## [0.5.0](https://github.com/dcc-mcp/dcc-mcp-mobu/compare/v0.4.3...v0.5.0) (2026-12-14)
 
 
