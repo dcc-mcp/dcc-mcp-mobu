@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.2](https://github.com/dcc-mcp/dcc-mcp-mobu/compare/v0.5.1...v0.5.2) (2026-12-26)
+
+
+### Documentation
+
+* refresh the generated DCC Buddy host matrix pointer ([3dcacfa](https://github.com/dcc-mcp/dcc-mcp-mobu/commit/3dcacfa730c3c892a6d23584181e7a96da8ef17a))
+
 ## [0.5.1](https://github.com/dcc-mcp/dcc-mcp-mobu/compare/v0.5.0...v0.5.1) (2026-12-18)
 
 
